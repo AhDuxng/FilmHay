@@ -13,6 +13,8 @@ export const LIST_TITLES = {
   'phim-moi-cap-nhat': 'Phim mới cập nhật',
   'phim-bo': 'Phim bộ',
   'phim-le': 'Phim lẻ',
+  'phim-chieu-rap': 'Phim chiếu rạp',
+  subteam: 'Vietsub độc quyền',
   'hoat-hinh': 'Hoạt hình',
   'truyen-hinh-thuc-te': 'TV Shows',
 };

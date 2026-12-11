@@ -1,12 +1,20 @@
+export const DEFAULT_FILTERS = Object.freeze({
+  type: '',
+  category: '',
+  country: '',
+  year: '',
+});
+
+// Values of VSMov's `type` filter that return results on /danh-sach and /tim-kiem.
+const TYPE_OPTIONS = [
+  { value: '', label: 'Tất cả' },
+  { value: 'series', label: 'Phim bộ' },
+  { value: 'single', label: 'Phim lẻ' },
+];
+
 const FilterSidebar = ({ filters, onChange, genres = [], countries = [], years = [] }) => {
   const update = (key, value) => onChange((current) => ({ ...current, [key]: value }));
-  const reset = () => onChange({
-    category: '',
-    country: '',
-    year: '',
-    sort_field: 'modified.time',
-    sort_type: 'desc',
-  });
+  const reset = () => onChange({ ...DEFAULT_FILTERS });
 
   return (
     <aside className="w-full lg:w-64 flex-shrink-0 flex flex-col gap-6">
@@ -17,18 +25,15 @@ const FilterSidebar = ({ filters, onChange, genres = [], countries = [], years =
         </div>
         
         <div className="flex flex-col gap-3">
-          <label className="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Sắp xếp</label>
+          <label className="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Loại phim</label>
           <select
             className="w-full bg-surface-container-high border-outline rounded-lg text-on-surface font-body-md text-body-md focus:ring-primary focus:border-primary p-2"
-            value={`${filters.sort_field}:${filters.sort_type}`}
-            onChange={(event) => {
-              const [sortField, sortType] = event.target.value.split(':');
-              onChange((current) => ({ ...current, sort_field: sortField, sort_type: sortType }));
-            }}
+            value={filters.type}
+            onChange={(event) => update('type', event.target.value)}
           >
-            <option value="modified.time:desc">Mới cập nhật</option>
-            <option value="year:desc">Năm mới nhất</option>
-            <option value="year:asc">Năm cũ nhất</option>
+            {TYPE_OPTIONS.map((option) => (
+              <option key={option.value || 'all'} value={option.value}>{option.label}</option>
+            ))}
           </select>
         </div>
         

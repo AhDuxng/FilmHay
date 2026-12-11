@@ -49,6 +49,8 @@ function CategoryPage() {
           : listQuery;
 
   const { data, loading, error, refetch } = query;
+  const { genres, countries, years } = metadataQuery.data;
+  // VSMov list responses carry no title, so names come from the catalogs.
   const title = useMemo(() => {
     if (routeType === 'list') {
       return LIST_TITLES[slug] || data.titlePage || slugToTitle(slug || '');
@@ -58,12 +60,16 @@ function CategoryPage() {
       return `Phim năm ${slug}`;
     }
 
-    return data.titlePage || slugToTitle(slug || '');
-  }, [data.titlePage, routeType, slug]);
+    const catalog = routeType === 'genre' ? genres : countries;
+    const name = (catalog || []).find((item) => item.slug === slug)?.name || LIST_TITLES[slug];
+    const fallback = data.titlePage || name || slugToTitle(slug || '');
+
+    return routeType === 'country' ? `Phim ${fallback}` : fallback;
+  }, [countries, data.titlePage, genres, routeType, slug]);
 
   const quickLinks = useMemo(() => {
     if (routeType === 'genre') {
-      return (metadataQuery.data.genres || []).slice(0, 16).map((item) => ({
+      return (genres || []).map((item) => ({
         label: item.name,
         path: `/the-loai/${item.slug}`,
         active: item.slug === slug,
@@ -71,7 +77,7 @@ function CategoryPage() {
     }
 
     if (routeType === 'country') {
-      return (metadataQuery.data.countries || []).slice(0, 16).map((item) => ({
+      return (countries || []).slice(0, 40).map((item) => ({
         label: item.name,
         path: `/quoc-gia/${item.slug}`,
         active: item.slug === slug,
@@ -79,7 +85,7 @@ function CategoryPage() {
     }
 
     if (routeType === 'year') {
-      return (metadataQuery.data.years || []).slice(0, 20).map((item) => ({
+      return (years || []).slice(0, 30).map((item) => ({
         label: item.year,
         path: `/nam-phat-hanh/${item.year}`,
         active: String(item.year) === String(slug),
@@ -87,7 +93,7 @@ function CategoryPage() {
     }
 
     return [];
-  }, [metadataQuery.data.countries, metadataQuery.data.genres, metadataQuery.data.years, routeType, slug]);
+  }, [countries, genres, years, routeType, slug]);
 
   usePageTitle(title);
 

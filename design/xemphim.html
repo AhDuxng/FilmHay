@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CINEMA - Watching</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#303030",
+                    "on-primary": "#690003",
+                    "on-tertiary-container": "#fbf8f8",
+                    "outline": "#af8782",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "surface-container-highest": "#353534",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "primary-container": "#e50914",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-container": "#737272",
+                    "surface-container": "#201f1f",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-primary-fixed": "#410001",
+                    "tertiary": "#c8c6c6",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1c1b1b",
+                    "on-background": "#e5e2e1",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#313030",
+                    "on-secondary-fixed-variant": "#474746",
+                    "secondary": "#c8c6c5",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-primary-container": "#fff7f6",
+                    "primary": "#ffb4aa",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-surface-variant": "#e9bcb6",
+                    "surface-tint": "#ffb4aa",
+                    "secondary-container": "#474746",
+                    "background": "#131313",
+                    "on-primary-fixed-variant": "#930007",
+                    "inverse-on-surface": "#313030",
+                    "primary-fixed": "#ffdad5",
+                    "surface": "#131313",
+                    "surface-bright": "#3a3939",
+                    "surface-variant": "#353534",
+                    "surface-dim": "#131313",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed": "#e4e2e1",
+                    "inverse-primary": "#c0000c",
+                    "on-surface": "#e5e2e1",
+                    "outline-variant": "#5e3f3b",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Montserrat"
+                    ],
+                    "headline-lg": [
+                            "Montserrat"
+                    ],
+                    "headline-md": [
+                            "Montserrat"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Montserrat"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "64px",
+                            {
+                                    "lineHeight": "72px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .player-controls-gradient {
+            background: linear-gradient(0deg, rgba(15,15,15,0.9) 0%, rgba(15,15,15,0) 100%);
+        }
+        .player-header-gradient {
+            background: linear-gradient(180deg, rgba(15,15,15,0.9) 0%, rgba(15,15,15,0) 100%);
+        }
+        
+        /* Hide scrollbar for episode list */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen w-screen overflow-hidden flex flex-col selection:bg-primary-container selection:text-white">
+<!-- Video Player Container (Full Screen focus) -->
+<main class="relative flex-1 w-full h-full bg-black flex flex-col group">
+<!-- Mock Video Background -->
+<div class="absolute inset-0 w-full h-full object-cover opacity-80" data-alt="A cinematic, high-contrast still frame from a gritty sci-fi thriller movie. Deep shadows with neon red and cool blue lighting accents. A lone figure stands looking at a massive, futuristic cityscape at night. The image should feel like a high-budget film production with strong cinematic composition." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJykOy1UPUZTrZbjVU1EKB_sAOl2ksO8HpohPrrf7q4wABUZXiAAvO3P6GAiegPGt0Npdt54s43Toelrn7vHgX8gdPaRPQLc7z8_IsixBYyccu3JUGM4UJ6Vj-Tlqs_EFeg5Dk5_EjP3LlmOoZHii6Bln11GpMMTlxV6-ZwMV_V79aMvuY7nEqXWh6mmw7OIGB8PTvQBvaM0VYeBKbpJ_aoUcA46zOaal5M3ngXk4FhICe8S5ACrJx4A')">
+</div>
+<!-- Top Navigation / Header Overlay -->
+<header class="absolute top-0 w-full z-10 player-header-gradient p-margin-mobile md:p-margin-desktop flex justify-between items-start transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+<div class="flex items-center gap-4">
+<button aria-label="Back" class="p-2 rounded-full bg-surface/30 backdrop-blur-md hover:bg-surface/50 text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md text-white">Neon Chronicles</h1>
+<p class="font-body-md text-body-md text-secondary">S2:E4 "The Final Core"</p>
+</div>
+</div>
+<button aria-label="Flag" class="p-2 rounded-full bg-surface/30 backdrop-blur-md hover:bg-surface/50 text-white transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">flag</span>
+</button>
+</header>
+<!-- Center Play/Pause Overlay (Fades out when playing) -->
+<div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+<button class="w-24 h-24 bg-primary-container/80 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 pointer-events-auto shadow-[0_0_30px_rgba(229,9,20,0.3)]">
+<span class="material-symbols-outlined text-display-lg" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Bottom Controls Overlay -->
+<div class="absolute bottom-0 w-full z-10 player-controls-gradient pt-24 pb-margin-mobile md:pb-margin-desktop px-margin-mobile md:px-margin-desktop flex flex-col gap-4 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+<!-- Progress Bar -->
+<div class="w-full flex items-center gap-4 cursor-pointer group/progress">
+<span class="text-label-sm font-label-sm text-secondary w-12 text-right">34:12</span>
+<div class="flex-1 h-1 bg-surface-variant rounded-full relative overflow-hidden group-hover/progress:h-2 transition-all">
+<!-- Buffered -->
+<div class="absolute left-0 top-0 h-full w-[80%] bg-surface-bright/50"></div>
+<!-- Played -->
+<div class="absolute left-0 top-0 h-full w-[45%] bg-primary-container relative">
+<!-- Scrubber Knob -->
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-lg opacity-0 group-hover/progress:opacity-100 transition-opacity translate-x-1/2"></div>
+</div>
+</div>
+<span class="text-label-sm font-label-sm text-secondary w-12">58:00</span>
+</div>
+<!-- Control Buttons -->
+<div class="flex justify-between items-center text-white">
+<div class="flex items-center gap-4 md:gap-6">
+<button aria-label="Play/Pause" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button aria-label="Rewind 10s" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]">replay_10</span>
+</button>
+<button aria-label="Forward 10s" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]">forward_10</span>
+</button>
+<div class="hidden md:flex items-center gap-2 group/volume relative">
+<button aria-label="Volume" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]">volume_up</span>
+</button>
+<div class="w-0 overflow-hidden group-hover/volume:w-24 transition-all duration-300 flex items-center">
+<div class="w-full h-1 bg-surface-variant rounded-full">
+<div class="w-[70%] h-full bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 md:gap-6">
+<button aria-label="Next Episode" class="hover:text-primary-container transition-colors flex items-center gap-1 text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[24px]">skip_next</span>
+<span class="hidden md:inline">Next Episode</span>
+</button>
+<button aria-label="Subtitles &amp; Audio" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[24px]">subtitles</span>
+</button>
+<button aria-label="Episodes" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[24px]">format_list_bulleted</span>
+</button>
+<button aria-label="Fullscreen" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[28px]">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Interactive JS to handle auto-hide controls (simulated) -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const main = document.querySelector('main');
+            let timeout;
+            
+            main.addEventListener('mousemove', () => {
+                main.classList.add('group');
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    main.classList.remove('group');
+                }, 3000);
+            });
+        });
+    </script>
+</body></html>

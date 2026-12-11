@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { useMovieDetail } from '@/shared/hooks/useMovies';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
@@ -27,7 +28,7 @@ const WatchPage = () => {
     if (servers.length > 0) {
       if (!servers[serverIndex]) {
         setSearchParams({ server: 0, episode: 0 }, { replace: true });
-      } else if (!servers[serverIndex].server_data[episodeIndex]) {
+      } else if (!servers[serverIndex].server_data?.[episodeIndex]) {
         setSearchParams({ server: serverIndex, episode: 0 }, { replace: true });
       }
     }
@@ -72,6 +73,8 @@ const WatchPage = () => {
                 title={episodeLabel}
                 src={currentEpisode.link_embed}
                 allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                allowFullScreen
+                referrerPolicy="no-referrer"
                 className="absolute inset-0 h-full w-full border-0"
               />
             ) : (
@@ -138,7 +141,7 @@ const WatchPage = () => {
               <h3 className="mb-3 text-lg font-bold text-on-surface">Nội dung phim</h3>
               <div 
                 className="text-sm leading-relaxed text-secondary-fixed-dim"
-                dangerouslySetInnerHTML={{ __html: movie.content }}
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(movie.content || 'Đang cập nhật mô tả.') }}
               />
             </div>
           </div>

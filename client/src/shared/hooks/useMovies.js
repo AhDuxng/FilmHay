@@ -2,11 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { movieApi } from '@/shared/lib/api';
 import {
   createPagination,
+  normalizeCatalogItems,
   normalizeListPayload,
   normalizeMoviePayload,
-  sanitizeImages,
-  sanitizeKeywords,
-  sanitizePeoples,
+  normalizeYearItems,
 } from '@/shared/lib/helpers';
 
 const EMPTY_LIST_DATA = {
@@ -98,8 +97,8 @@ export function useHomeData() {
     async () => {
       const [home, series, single, anime, tvShows] = await Promise.all([
         movieApi.getHome(),
-        movieApi.getMovieList('phim-bo', 1),
-        movieApi.getMovieList('phim-le', 1),
+        movieApi.getMovieList('phim-bo', 1).catch(() => EMPTY_LIST_DATA),
+        movieApi.getMovieList('phim-le', 1).catch(() => EMPTY_LIST_DATA),
         movieApi.getMoviesByGenre('hoat-hinh', 1).catch(() => EMPTY_LIST_DATA),
         movieApi.getMoviesByGenre('truyen-hinh-thuc-te', 1).catch(() => EMPTY_LIST_DATA),
       ]);
@@ -197,28 +196,17 @@ export function useMovieDetail(slug) {
 export function useBrowseMetadata() {
   return useQuery(
     async () => {
+      // Each catalog is optional: a failed one only empties its own filter.
       const [genrePayload, countryPayload, yearPayload] = await Promise.all([
-        movieApi.getGenreList(),
-        movieApi.getCountryList(),
-        movieApi.getYearList(),
+        movieApi.getGenreList().catch(() => null),
+        movieApi.getCountryList().catch(() => null),
+        movieApi.getYearList().catch(() => null),
       ]);
 
-      const getItems = (payload) => {
-        if (Array.isArray(payload)) {
-          return payload;
-        }
-
-        if (Array.isArray(payload?.items)) {
-          return payload.items;
-        }
-
-        return payload?.data?.items || [];
-      };
-
       return {
-        genres: getItems(genrePayload),
-        countries: getItems(countryPayload),
-        years: getItems(yearPayload),
+        genres: normalizeCatalogItems(genrePayload),
+        countries: normalizeCatalogItems(countryPayload),
+        years: normalizeYearItems(yearPayload),
       };
     },
     [],

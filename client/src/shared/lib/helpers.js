@@ -1,6 +1,7 @@
 import { APP_NAME } from '@/shared/lib/constants';
 
-export const IMAGE_CDN_BASE = 'https://phimimg.com';
+// VSMov returns absolute image URLs; this base only resolves the odd relative path.
+export const IMAGE_CDN_BASE = 'https://vsmov.com/storage/images';
 export const IMAGE_PLACEHOLDER = '/movie-placeholder.svg';
 export const SECTION_PADDING = 'px-6 md:px-8 lg:px-12';
 export const PAGE_PADDING = 'px-6 pt-24 pb-12 md:px-8 lg:px-12';
@@ -27,11 +28,16 @@ export const getImageUrl = (path, cdnBase = IMAGE_CDN_BASE) => {
   return `${finalBase}/${cleanPath}`;
 };
 
-export const getPosterUrl = (movie, cdnBase) =>
-  getImageUrl(movie?.poster_url || movie?.thumb_url || '', cdnBase);
+// VSMov follows the OPhim naming, which is the reverse of what the names suggest:
+// `thumb_url` is the portrait poster (2:3) and `poster_url` the landscape backdrop (16:9).
 
-export const getThumbUrl = (movie, cdnBase) =>
+/** Portrait 2:3 artwork, for movie cards. */
+export const getPosterUrl = (movie, cdnBase) =>
   getImageUrl(movie?.thumb_url || movie?.poster_url || '', cdnBase);
+
+/** Landscape 16:9 artwork, for hero and banner backgrounds. */
+export const getThumbUrl = (movie, cdnBase) =>
+  getImageUrl(movie?.poster_url || movie?.thumb_url || '', cdnBase);
 
 export const slugToTitle = (slug = '') =>
   slug
@@ -69,12 +75,24 @@ export const normalizeListPayload = (payload) => {
   };
 };
 
+const cleanText = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+
+// Server names arrive as e.g. "Vietsub\r\n                        #1".
+const normalizeEpisodes = (servers = []) =>
+  (Array.isArray(servers) ? servers : [])
+    .map((server) => ({
+      ...server,
+      server_name: cleanText(server?.server_name),
+      server_data: Array.isArray(server?.server_data) ? server.server_data : [],
+    }))
+    .filter((server) => server.server_data.length);
+
 export const normalizeMoviePayload = (payload) => {
   const data = payload?.data || payload || {};
   const movie = data.item || data.movie || payload?.movie || null;
 
   // VSMov returns episodes at root level, not inside the movie object
-  const episodes = data.episodes || payload?.episodes || movie?.episodes || [];
+  const episodes = normalizeEpisodes(data.episodes || payload?.episodes || movie?.episodes || []);
 
   return {
     movie: movie ? { ...movie, episodes } : null,
@@ -83,19 +101,30 @@ export const normalizeMoviePayload = (payload) => {
   };
 };
 
-export const sanitizeKeywords = (payload) => {
-  const data = payload?.data || {};
-  return Array.isArray(data.keywords) ? data.keywords : [];
+/** Catalog endpoints (/the-loai, /quoc-gia, /nam) answer { data: { items: [{ _id, name, slug }] } }. */
+export const normalizeCatalogItems = (payload) => {
+  const items = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.items)
+      ? payload.items
+      : payload?.data?.items || [];
+
+  return items
+    .filter((item) => item?.slug)
+    .map((item) => ({ ...item, name: cleanText(item.name) || item.slug }));
 };
 
-export const sanitizeImages = (payload) => {
-  const data = payload?.data || {};
-  return Array.isArray(data.images) ? data.images : [];
-};
+/**
+ * /nam lists placeholder years far in the future (2050, 2031...). Keep real
+ * release years, newest first, as { name, slug, year }.
+ */
+export const normalizeYearItems = (payload) => {
+  const latestYear = new Date().getFullYear() + 1;
 
-export const sanitizePeoples = (payload) => {
-  const data = payload?.data || {};
-  return Array.isArray(data.peoples) ? data.peoples : [];
+  return normalizeCatalogItems(payload)
+    .map((item) => ({ ...item, year: String(item.slug) }))
+    .filter((item) => /^\d{4}$/.test(item.year) && Number(item.year) <= latestYear)
+    .sort((a, b) => Number(b.year) - Number(a.year));
 };
 
 export const handleImageError = (event) => {

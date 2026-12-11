@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CINEMA - Stream Movies &amp; TV Shows</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#303030",
+                    "on-primary": "#690003",
+                    "on-tertiary-container": "#fbf8f8",
+                    "outline": "#af8782",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "surface-container-highest": "#353534",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "primary-container": "#e50914",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-container": "#737272",
+                    "surface-container": "#201f1f",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-primary-fixed": "#410001",
+                    "tertiary": "#c8c6c6",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1c1b1b",
+                    "on-background": "#e5e2e1",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#313030",
+                    "on-secondary-fixed-variant": "#474746",
+                    "secondary": "#c8c6c5",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-primary-container": "#fff7f6",
+                    "primary": "#ffb4aa",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-surface-variant": "#e9bcb6",
+                    "surface-tint": "#ffb4aa",
+                    "secondary-container": "#474746",
+                    "background": "#131313",
+                    "on-primary-fixed-variant": "#930007",
+                    "inverse-on-surface": "#313030",
+                    "primary-fixed": "#ffdad5",
+                    "surface": "#131313",
+                    "surface-bright": "#3a3939",
+                    "surface-variant": "#353534",
+                    "surface-dim": "#131313",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed": "#e4e2e1",
+                    "inverse-primary": "#c0000c",
+                    "on-surface": "#e5e2e1",
+                    "outline-variant": "#5e3f3b",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Montserrat"
+                    ],
+                    "headline-lg": [
+                            "Montserrat"
+                    ],
+                    "headline-md": [
+                            "Montserrat"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Montserrat"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "64px",
+                            {
+                                    "lineHeight": "72px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0F0F0F; /* Level 0 Background */
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .movie-card {
+            aspect-ratio: 2/3;
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+        }
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.2); /* Cinema Red glow */
+            z-index: 10;
+        }
+        .movie-card-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: linear-gradient(to top, rgba(15,15,15,0.9) 0%, rgba(15,15,15,0.4) 60%, transparent 100%);
+        }
+        .movie-card:hover .movie-card-overlay {
+            opacity: 1;
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-container {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(to top, #0F0F0F 0%, transparent 50%),
+                        linear-gradient(to right, #0F0F0F 0%, rgba(15,15,15,0.7) 40%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+<!-- TopNavBar Component -->
+<nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-white/10 shadow-none">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-8">
+<a class="font-display-lg text-headline-md font-bold text-primary-container tracking-tighter" href="#">CINEMA</a>
+<!-- Navigation Links (Desktop) -->
+<ul class="hidden md:flex items-center gap-6">
+<li><a class="text-on-surface font-bold border-b-2 border-primary-container pb-1 text-body-md font-body-md transition-colors active:scale-95" href="#">Home</a></li>
+<li><a class="text-secondary hover:text-on-surface transition-colors hover:scale-105 duration-200 text-body-md font-body-md active:scale-95" href="#">TV Shows</a></li>
+<li><a class="text-secondary hover:text-on-surface transition-colors hover:scale-105 duration-200 text-body-md font-body-md active:scale-95" href="#">Movies</a></li>
+<li><a class="text-secondary hover:text-on-surface transition-colors hover:scale-105 duration-200 text-body-md font-body-md active:scale-95" href="#">New &amp; Popular</a></li>
+<li><a class="text-secondary hover:text-on-surface transition-colors hover:scale-105 duration-200 text-body-md font-body-md active:scale-95" href="#">My List</a></li>
+</ul>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button aria-label="Search" class="text-secondary hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">search</span>
+</button>
+<button aria-label="Notifications" class="text-secondary hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-white/10 cursor-pointer hover:border-primary-container transition-colors">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A small, stylized profile avatar of a user on a premium streaming platform. The avatar is a sleek, minimalist geometric character illuminated by dramatic red and blue neon lighting against a deep black background, fitting the high-end cinematic aesthetic of the interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDElEY0VV6VGYeBxXBAX9cn55yh3581lvSoEbx5HjDu_5J2v5ZlcztjtYfNaORJrIzp1JRQ2p9Xxrj6NlazXLEYP_Uq-M-2xH5YXmF-Od47sOTyUAeCBfkoMHqNagsy748ezlBr_ef1HLWiv7UBWrkrpdHo8lc43DZsNsj4n53plP1O4-g1DI6_N7Olx6lCvIPQeJHOvU77EUxzX09iB364DxqXnduMt5zaK2Z-5VVmn2rXKt0B0EAEPw"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pb-16">
+<!-- Hero Section -->
+<section class="relative w-full h-[85vh] min-h-[600px] flex items-center">
+<!-- Background Image/Trailer Placeholder -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A spectacular, ultra-widescreen cinematic movie poster serving as a background. The scene depicts a breathtaking, sprawling futuristic cyberpunk city at night, soaked in rain and illuminated by intense crimson and neon cyan lights. The mood is tense and epic. The image has a dark, moody atmosphere with a smooth gradient overlay fading to pitch black on the left and bottom edges to allow UI text to be readable. High production value, photorealistic details." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBqsbyfCkaYCQxm6EALp4eG-TIdcZvzLRD1sWMnJZUFRkJpF6fK_D6WK_aPqlJQhsCbhXus7QyVSDeKQrqv_KH_7BU0wLNOsB0t3A-R8yM81rZdTSU9OcEKrLZxhA6AFQDykE-uciP0Swu1Rjm_TdyafU1oEe7dNMgR2K8yatSKto5KORt8zn5s6uA2DrKoO78eYwhPesIIKtpHIeccadC0PBA3SYPWrzRAB9_BzOc80pdEw_PC9yG4YA')"></div>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<!-- Hero Content -->
+<div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-20">
+<div class="max-w-2xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-primary-container font-headline-md font-bold text-headline-md tracking-widest">N</span>
+<span class="font-label-sm text-label-sm tracking-widest text-secondary uppercase bg-surface-container-high px-2 py-1 rounded">Series</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-[80px] leading-none mb-6 drop-shadow-2xl">NEON<br/>SYNDICATE</h1>
+<div class="flex items-center gap-4 mb-6 font-label-sm text-label-sm text-secondary">
+<span class="text-green-500 font-bold">98% Match</span>
+<span>2024</span>
+<span class="border border-secondary/40 px-1 rounded">TV-MA</span>
+<span>3 Seasons</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">hd</span></span>
+</div>
+<p class="font-body-lg text-body-lg text-inverse-surface mb-8 max-w-xl drop-shadow-md">
+                        In a sprawling metropolis controlled by rogue AI, a former detective is pulled back into the shadows to solve a murder that threatens to unravel the fragile peace between humans and machines.
+                    </p>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-headline-md text-body-lg font-bold py-3 px-8 rounded-xl flex items-center gap-2 transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Play
+                        </button>
+<button class="glass-panel hover:bg-surface-container-highest text-on-surface font-headline-md text-body-lg font-bold py-3 px-8 rounded-xl flex items-center gap-2 transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined">info</span>
+                            More Info
+                        </button>
+</div>
+</div>
+</div>
+<!-- Maturity Rating Float -->
+<div class="absolute bottom-32 right-0 bg-surface-container-low/80 backdrop-blur-md border-l-4 border-secondary px-4 py-2 font-body-md text-body-md font-bold text-on-surface hidden md:block">
+                TV-MA
+            </div>
+</section>
+<!-- Movie Rows Container -->
+<div class="w-full max-w-container-max mx-auto -mt-24 relative z-20 pb-20">
+<!-- Row 1: Trending Now -->
+<section class="mb-12">
+<h2 class="px-margin-mobile md:px-margin-desktop font-headline-md text-headline-lg-mobile md:text-headline-md mb-4 text-on-surface">Trending Now</h2>
+<div class="relative group">
+<div class="scroll-container flex gap-unit overflow-x-auto px-margin-mobile md:px-margin-desktop pb-8 pt-4">
+<!-- Card 1 -->
+<div class="movie-card flex-none w-[140px] md:w-[200px] rounded-lg overflow-hidden bg-surface-container-high relative cursor-pointer group/card border border-white/5">
+<img alt="Trending Movie 1" class="w-full h-full object-cover" data-alt="A dramatic movie poster for a sci-fi epic. A lone astronaut stands on a desolate, rocky red planet, looking up at a massive, glowing celestial body filling the sky. The lighting is moody with deep shadows and striking crimson highlights. The aesthetic is highly polished and cinematic, fitting a premium streaming service dark theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF-0p9OoviYQeHWVE2cinVytyb2bwHambns0-jy8TQu17gab7aCR1LHlOeh9KjC0o1rmPOd3DYzI4F4rcnjYVS3miialntktg_2ua8pMT5S4pJaFbcqo34OzFT3fCU2PA2aSYCwuJhnbbO14WVOLsR-8HyIXrxFQvgRwt0V_PvZ_GAnEcM0nQzg-KFyMbPdvoB_99NrJ3_mb_yFXOoD-NZhdcSDD6ddtJp1uWCUiiV3TMeJwveQmW05A"/>
+<div class="movie-card-overlay absolute inset-0 flex flex-col justify-end p-4">
+<h3 class="font-headline-md text-body-md font-bold truncate mb-1">Mars Ascending</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-green-400">New</span>
+<button class="w-8 h-8 rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="movie-card flex-none w-[140px] md:w-[200px] rounded-lg overflow-hidden bg-surface-container-high relative cursor-pointer group/card border border-white/5">
+<img alt="Trending Movie 2" class="w-full h-full object-cover" data-alt="A sleek action movie poster. A silhouette of a spy holding a suppressed pistol against a vibrant neon cityscape at night in Tokyo. Rain is falling, catching the light of purple and blue neon signs. High contrast, gritty yet polished aesthetic suitable for a modern digital theater interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeLM23btaR7XRoEc1k6OSZW106YJfp8OKzn8rkonXg95Vjy_CVriI453nQyEncmxNh1gFnJouxGbgYJEndWjAaifkExpHndJeZPcSsT50ZIIozCILQOgDoJToPo99dIqelMLKzMsFe7ZfGc2i4RjGNBQJyz94719F2DKKuTdhEJ9BKmN_N9gGsUeMG2PPJeSsiyGzmLaPj4VsLlEiMB-Zew_B0Y1mwxH6KINedUM33B79Xu5eAfa10yw"/>
+<div class="movie-card-overlay absolute inset-0 flex flex-col justify-end p-4">
+<h3 class="font-headline-md text-body-md font-bold truncate mb-1">Nightfall Protocol</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-green-400">95% Match</span>
+<button class="w-8 h-8 rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="movie-card flex-none w-[140px] md:w-[200px] rounded-lg overflow-hidden bg-surface-container-high relative cursor-pointer group/card border border-white/5">
+<img alt="Trending Movie 3" class="w-full h-full object-cover" data-alt="A terrifying horror movie poster. A dilapidated, Victorian-style mansion partially obscured by thick, eerie fog under a full moon. A single, faintly glowing window suggests something sinister inside. Desaturated color palette with hints of sickly green and deep blacks, creating a chilling atmosphere for a premium dark UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtsmqACR8T2wnMxIqELrEvgLH3adt5YjNcoh9b6YC_tiSBTs3Amyl5IAPZ72lzrtHXE9GI15YE1OsLZmtP6WpPSbDOKvHe_NiOrPBBviGoDHHlhEIgxT2i8JeC9ac1SSnpXr72AzKbxYMTn57EItn8TWyMiLCN6lNvA5hF4dYlMbpkd3UNcAGXw8l89U43C6t4bIPWfiTMUzVZxRrzW4GoRfS8GnQlIouAxa5DZ-TiaVm7FYBL0UlxIw"/>
+<div class="movie-card-overlay absolute inset-0 flex flex-col justify-end p-4">
+<h3 class="font-headline-md text-body-md font-bold truncate mb-1">The Harrowing</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">2023</span>
+<button class="w-8 h-8 rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="movie-card flex-none w-[140px] md:w-[200px] rounded-lg overflow-hidden bg-surface-container-high relative cursor-pointer group/card border border-white/5">
+<img alt="Trending Movie 4" class="w-full h-full object-cover" data-alt="A lush fantasy movie poster. A majestic dragon soaring over a towering, glowing crystal castle set amidst floating islands. The sky is a vibrant sunset of purples and golds. Epic scale, highly detailed matte painting style, designed to look stunning on a widescreen display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjtuqgEiCzYFKPkDb41DHHP50wb_rphRtt8MPznGvjWIvqgLeJI06g0Mga4-w1IZZUtdER6WSdLd5KvtN8XTSe8wb1J6TMxNRbiH5aS2LlVLbOnsnGIrdjeQpzr0g5R0rNF9SwHkJNacWhc4r6Wzji1iNWD9w7SzRwYACcbIQ0AjmGuyLQuaMv5RrorJy0796jexZ4GZtnUrokiwyk6M_H1EX3cyoJ5hiwpeLR64oMJY71m--lLjkuOg"/>
+<div class="movie-card-overlay absolute inset-0 flex flex-col justify-end p-4">
+<h3 class="font-headline-md text-body-md font-bold truncate mb-1">Dragon's Peak</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">Top 10</span>
+<button class="w-8 h-8 rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="movie-card flex-none w-[140px] md:w-[200px] rounded-lg overflow-hidden bg-surface-container-high relative cursor-pointer group/card border border-white/5">
+<img alt="Trending Movie 5" class="w-full h-full object-cover" data-alt="A tense thriller movie poster. A close-up of a shattered rearview mirror reflecting a pair of intense, terrified eyes. The background is a blurred, dark highway at night illuminated only by harsh red tail lights. Cinematic grading, high contrast, evoking suspense within a dark-mode streaming platform context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEM8OTy-R0f3puE9TWQzPodNRTvGUtuGbEpP_-ZR8hMf0zfqdCAA7VDMKAJZEhhayaqMBGG7HMidnK2VsUXbPkTItSY0kMYS5kGTdEZNO6s_wasv8mqt-A0tqk4PZ8ga2K3Zx-kW0ieCbsUfPRC01HkeP_kurlh8yTIqx_id2anOiUtxG013zlQuDDgw-pUWhHSgpsV_ZSmupqiP7mF9CxtoQHe1k9yqziaZ9gXS2NV0SiNjGgp459sw"/>
+<div class="movie-card-overlay absolute inset-0 flex flex-col justify-end p-4">
+<h3 class="font-headline-md text-body-md font-bold truncate mb-1">Blind Spot</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">2h 15m</span>
+<button class="w-8 h-8 rounded-full border border-white/50 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Scroll Controls (Desktop only) -->
+<button class="hidden md:flex absolute top-0 bottom-8 left-0 w-16 bg-gradient-to-r from-[#0F0F0F] to-transparent items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+<span class="material-symbols-outlined text-4xl hover:scale-125 transition-transform cursor-pointer drop-shadow-md">chevron_left</span>
+</button>
+<button class="hidden md:flex absolute top-0 bottom-8 right-0 w-16 bg-gradient-to-l from-[#0F0F0F] to-transparent items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+<span class="material-symbols-outlined text-4xl hover:scale-125 transition-transform cursor-pointer drop-shadow-md">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Row 2: Top 10 Today -->
+<section class="mb-12">
+<h2 class="px-margin-mobile md:px-margin-desktop font-headline-md text-headline-lg-mobile md:text-headline-md mb-4 text-on-surface">Top 10 in Vietnam Today</h2>
+<div class="relative group">
+<div class="scroll-container flex gap-8 overflow-x-auto px-margin-mobile md:px-margin-desktop pb-8 pt-4">
+<!-- Top 10 Card -->
+<div class="flex-none flex items-center h-[200px] md:h-[280px]">
+<div class="font-display-lg text-[120px] md:text-[200px] font-bold leading-none tracking-tighter text-outline-variant mr-[-30px] z-0 drop-shadow-lg">1</div>
+<div class="movie-card w-[120px] md:w-[180px] rounded-lg overflow-hidden bg-surface-container-high relative z-10 border border-white/5">
+<img alt="Top 1" class="w-full h-full object-cover" data-alt="A heartwarming romance movie poster. Two figures standing beneath a blooming cherry blossom tree at twilight. The scene is rendered with soft focus, glowing pastel pinks and deep twilight blues, creating an ethereal and romantic mood suitable for a premium dark interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3iR4qBeMhn2uYs1pi_j9Czd1QZrp5DUm26SdhN6x234VPP4mXJ1kCVc3UKXGzRDLC5eqb1JIn4kpIDaa77KRKyB5GXM8LzOe2h_Fsy88t8dVoOEb5ps6pEecUIVNaTi4_QjwRRxkr53n19P9JjqDv24QwvXrQnDwtLrK65hYEeRHmFBOUhm9-FlbNliKBoawhkVG5KX-FAy-5CNgaI4C6I2YXYcezoxpq3iDB8UOxUG20bGDGFlMM1A"/>
+</div>
+</div>
+<!-- Top 10 Card -->
+<div class="flex-none flex items-center h-[200px] md:h-[280px]">
+<div class="font-display-lg text-[120px] md:text-[200px] font-bold leading-none tracking-tighter text-outline-variant mr-[-30px] z-0 drop-shadow-lg">2</div>
+<div class="movie-card w-[120px] md:w-[180px] rounded-lg overflow-hidden bg-surface-container-high relative z-10 border border-white/5">
+<img alt="Top 2" class="w-full h-full object-cover" data-alt="A gritty documentary poster. A striking black and white portrait of a weathered face with intense, piercing eyes, half-submerged in shadow. The typography is bold and minimalist. The image conveys raw emotion and stark reality, standing out beautifully against a black UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQOC1pacJjVwsp08wZa9DLoeE8307j4MexjVSdVJR8Vt5lZEZw7pfiI-eyqfH2wpcFhcvsFS0YsxjnzMq-LynfOIP2SXgsgy3LTtwmHDq6LGrSUDY-0wCSTgo2oa74oRw0NP7V81YnigS0nS8MZziLuMKe7opkwpn6ElTiaD71zuotrbsVABevnQtobQLGC2nRp3s3MXiVOEF1wMDyOhdtmcVeEUyNSUb-xySdYbyJtLrqZbbwGtMKSA"/>
+</div>
+</div>
+<!-- Top 10 Card -->
+<div class="flex-none flex items-center h-[200px] md:h-[280px]">
+<div class="font-display-lg text-[120px] md:text-[200px] font-bold leading-none tracking-tighter text-outline-variant mr-[-30px] z-0 drop-shadow-lg">3</div>
+<div class="movie-card w-[120px] md:w-[180px] rounded-lg overflow-hidden bg-surface-container-high relative z-10 border border-white/5">
+<img alt="Top 3" class="w-full h-full object-cover" data-alt="A vibrant animated feature poster. A chaotic, colorful assembly of quirky, alien-like characters in a bustling, futuristic marketplace. Bright, saturated colors pop against the dark background, with glowing accents highlighting the whimsical nature of the scene. High quality 3D render style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP0zDHg7brVxonqigtPyPeXDon__bygUtQQ5z1bu35C5wL10IBq_E_MrVwhcNChhziYZIugu6WpdqYOTKfSs3JXrx_8CHbxX5eHbN0eoajkpG1fmcqAipdsdSd6cBQ0cVWHSU99GXRsJ1kBR2t1A3OgDnuLUfZ9q4kKi97aiAbntbxbKOe9FpnsLnrDni13ndjUxgRgLug7x5JtB0LZ4ZD9ppAec5xx9vOVnYnownLDN_JYa22fPOU5A"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Row 3: Action Movies -->
+<section class="mb-12">
+<h2 class="px-margin-mobile md:px-margin-desktop font-headline-md text-headline-lg-mobile md:text-headline-md mb-4 text-on-surface">Action Movies</h2>
+<div class="relative group">
+<div class="scroll-container flex gap-unit overflow-x-auto px-margin-mobile md:px-margin-desktop pb-8 pt-4">
+<!-- Card 6 -->
+<div class="movie-card flex-none w-[140px] md:w-[200px] rounded-lg overflow-hidden bg-surface-container-high relative cursor-pointer group/card border border-white/5">
+<img alt="Action Movie 1" class="w-full h-full object-cover" data-alt="A high-octane action movie poster. A massive explosion engulfs a sleek sports car mid-air against a desert landscape. The color palette is dominated by fiery oranges, deep reds, and stark, dusty yellows. Extremely dynamic composition, polished blockbuster aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBORU84S3KLrkgNwLl-rOQramQeVYsvRHdeexok4T6DXRxo4Ln7k17XlooAU5nKaFadu8NiwrxoRwqea6TdvO517JC9QMRAKsfae2tTYsxcq40NlIye6vAl8UD7a_UD32k0RceZf5EAi45J2fGGvDxUDDjc7__RvllYduy1e8YIhNunr6TrixKleDIBLmE9kZo4Piq-owTlNzEcUaioqCib0PinziiFSncw3kICYZqdckLsBmrvSqHg5Q"/>
+<div class="movie-card-overlay absolute inset-0 flex flex-col justify-end p-4">
+<h3 class="font-headline-md text-body-md font-bold truncate mb-1">Velocity</h3>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="movie-card flex-none w-[140px] md:w-[200px] rounded-lg overflow-hidden bg-surface-container-high relative cursor-pointer group/card border border-white/5">
+<img alt="Action Movie 2" class="w-full h-full object-cover" data-alt="A martial arts action poster. Two figures engaged in a dramatic mid-air kick in a rain-slicked neon alleyway. The scene is styled with high contrast, crisp details, and electric blue and magenta lighting reflecting off wet surfaces. Cinematic and intense." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu7GVD3qGS0vnSHmzaaAoqthP7Ke8QywpEbsp30SVp8JbMdItMns2Sp4wOyf9ZvJ013SuFTlBMlcNBmGsqUBaffderdo9Q9uuq2VNMendSJdYEdqmMMulB0_4vG6Jf42--3zuaqp6Sh-mLCCH3wdmpkucNsKLvFNMKHLs8IvkNvpstOvIfeoGQw26vvwJOBrKkT6q9HxbugA9SZFsIFaSzJC_T80SavCqFAV_Vx13hWCn69UJNmP9XOg"/>
+<div class="movie-card-overlay absolute inset-0 flex flex-col justify-end p-4">
+<h3 class="font-headline-md text-body-md font-bold truncate mb-1">Shadow Strike</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-background w-full py-12 border-t border-white/10 flat no shadows">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<a class="font-display-lg text-headline-md text-primary-container" href="#">CINEMA</a>
+<ul class="flex flex-wrap justify-center gap-6">
+<li><a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors transition-all duration-200" href="#">Help Center</a></li>
+<li><a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors transition-all duration-200" href="#">Terms of Use</a></li>
+<li><a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors transition-all duration-200" href="#">Privacy</a></li>
+<li><a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors transition-all duration-200" href="#">Cookies</a></li>
+<li><a class="font-body-md text-body-md text-secondary hover:text-primary transition-colors transition-all duration-200" href="#">Contact Us</a></li>
+</ul>
+<p class="font-body-md text-body-md text-secondary">© 2024 CINEMA Premium Theater. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Simple script to handle horizontal scrolling with mouse wheel for scroll containers
+        document.querySelectorAll('.scroll-container').forEach(container => {
+            container.addEventListener('wheel', (evt) => {
+                if (evt.deltaY != 0) {
+                    evt.preventDefault();
+                    container.scrollLeft += evt.deltaY;
+                }
+            });
+        });
+    </script>
+</body></html>

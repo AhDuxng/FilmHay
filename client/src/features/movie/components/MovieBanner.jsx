@@ -10,8 +10,10 @@ function getTmdbBackdrop(images = []) {
 const MovieBanner = ({ movie, cdnBase = '', images = [] }) => {
   const backdropUrl = getTmdbBackdrop(images) || getThumbUrl(movie, cdnBase);
   const posterUrl = getPosterUrl(movie, cdnBase);
+  // VSMov sends "0.0" for titles TMDB has not rated yet.
+  const rating = Number(movie?.tmdb?.vote_average) > 0 ? Number(movie.tmdb.vote_average).toFixed(1) : '';
   const meta = [
-    movie?.tmdb?.vote_average ? Number(movie.tmdb.vote_average).toFixed(1) : '',
+    rating,
     getYearFromMovie(movie),
     movie?.time,
     movie?.quality,
@@ -46,7 +48,7 @@ const MovieBanner = ({ movie, cdnBase = '', images = [] }) => {
           <div className="flex flex-wrap items-center gap-3 mb-8">
             {meta.map((item, index) => (
               <span key={`${item}-${index}`} className="text-secondary-fixed-dim px-2 py-1 bg-surface-container-high rounded font-label-sm text-label-sm backdrop-blur-sm">
-                {index === 0 && movie?.tmdb?.vote_average ? (
+                {index === 0 && rating ? (
                   <span className="inline-flex items-center gap-1 text-primary-container">
                     <RiStarFill className="h-4 w-4" aria-hidden="true" />
                     {item}

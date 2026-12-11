@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import FilterSidebar from '@/features/browse/components/FilterSidebar';
+import FilterSidebar, { DEFAULT_FILTERS } from '@/features/browse/components/FilterSidebar';
 import SearchResult from '@/features/browse/components/SearchResult';
 import { movieApi } from '@/shared/lib/api';
 import { useBrowseMetadata, useQuery } from '@/shared/hooks/useMovies';
@@ -17,13 +17,7 @@ const SearchPage = () => {
   const [keyword, setKeyword] = useState(initialKeyword);
   const [submittedKeyword, setSubmittedKeyword] = useState(initialKeyword);
   const [page, setPage] = useState(1);
-  const [filters, setFilters] = useState({
-    category: '',
-    country: '',
-    year: '',
-    sort_field: 'modified.time',
-    sort_type: 'desc',
-  });
+  const [filters, setFilters] = useState(() => ({ ...DEFAULT_FILTERS }));
   const metadataQuery = useBrowseMetadata();
 
   usePageTitle(submittedKeyword ? `Tìm kiếm ${submittedKeyword}` : 'Tìm kiếm phim');
